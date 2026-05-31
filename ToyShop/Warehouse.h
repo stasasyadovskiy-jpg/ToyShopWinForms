@@ -1,9 +1,10 @@
-// Core/Warehouse.h
+﻿// Core/Warehouse.h
 #pragma once
 #include "Toy.h"
 #include <vector>
 #include <fstream>
 #include <sstream>
+#include <string>
 
 class Warehouse {
 private:
@@ -22,19 +23,15 @@ public:
     bool loadToys() {
         std::ifstream file(toysFile);
         if (!file.is_open()) {
-            // Создаём тестовые данные
-            addToy("LEGO City", "Конструктор", 2499.99, 10);
-            addToy("Barbie Dreamhouse", "Кукла", 3599.50, 5);
-            addToy("Hot Wheels Track Set", "Машинка", 1299.99, 15);
-            addToy("Мягкий мишка Teddy", "Мягкая игрушка", 899.00, 8);
-            addToy("Пазл Животные", "Пазл", 399.99, 20);
-            addToy("Детский конструктор Mega Blocks", "Конструктор", 1899.00, 7);
+            createDefaultToys();
             return true;
         }
 
         toys.clear();
         std::string line;
         while (std::getline(file, line)) {
+            if (line.empty()) continue;
+
             std::stringstream ss(line);
             std::string id, name, category, price, quantity;
 
@@ -44,11 +41,40 @@ public:
             std::getline(ss, price, '|');
             std::getline(ss, quantity, '|');
 
-            toys.push_back(Toy(std::stoi(id), name, category,
-                std::stod(price), std::stoi(quantity)));
+            // Проверка на пустые значения
+            if (id.empty() || name.empty() || category.empty() || price.empty() || quantity.empty()) {
+                continue;
+            }
+
+            try {
+                int idInt = std::stoi(id);
+                double priceDouble = std::stod(price);
+                int quantityInt = std::stoi(quantity);
+
+                toys.push_back(Toy(idInt, name, category, priceDouble, quantityInt));
+            }
+            catch (...) {
+                // Пропускаем некорректную строку
+                continue;
+            }
         }
         file.close();
+
+        if (toys.empty()) {
+            createDefaultToys();
+        }
         return true;
+    }
+
+    void createDefaultToys() {
+        toys.clear();
+        toys.push_back(Toy(1, "LEGO City", "Constructor", 119.99, 10));
+        toys.push_back(Toy(2, "Barbie Dreamhouse", "Doll", 12.5, 5));
+        toys.push_back(Toy(3, "Hot Wheels Track Set", "Car", 90, 15));
+        toys.push_back(Toy(4, "Soft Bear Teddy", "Soft Toy", 13, 8));
+        toys.push_back(Toy(5, "Animal Puzzle", "Puzzle", 25, 20));
+        toys.push_back(Toy(6, "Mega Blocks Constructor", "Constructor", 67, 7));
+        saveToys();
     }
 
     bool saveToys() {

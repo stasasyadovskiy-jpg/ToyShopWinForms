@@ -1,16 +1,14 @@
-// Core/UserManager.h
+﻿// Core/UserManager.h
 #pragma once
 #include "User.h"
 #include <vector>
 #include <fstream>
 #include <sstream>
-#include <iostream>
 
 class UserManager {
 private:
     std::vector<User> users;
     const std::string usersFile = "users.txt";
-    int nextId = 1;
 
     int getNextId() {
         int maxId = 0;
@@ -23,11 +21,15 @@ private:
 public:
     bool loadUsers() {
         std::ifstream file(usersFile);
-        if (!file.is_open()) return false;
+        if (!file.is_open()) {
+            return true; // Файла нет, это нормально
+        }
 
         users.clear();
         std::string line;
         while (std::getline(file, line)) {
+            if (line.empty()) continue;
+
             std::stringstream ss(line);
             std::string id, lastName, firstName, login, password, role;
 
@@ -38,7 +40,18 @@ public:
             std::getline(ss, password, '|');
             std::getline(ss, role, '|');
 
-            users.push_back(User(std::stoi(id), lastName, firstName, login, password, role));
+            if (id.empty() || lastName.empty() || firstName.empty() ||
+                login.empty() || password.empty() || role.empty()) {
+                continue;
+            }
+
+            try {
+                int idInt = std::stoi(id);
+                users.push_back(User(idInt, lastName, firstName, login, password, role));
+            }
+            catch (...) {
+                continue;
+            }
         }
         file.close();
         return true;

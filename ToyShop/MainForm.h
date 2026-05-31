@@ -39,11 +39,11 @@ namespace ToyShopWinForms {
             GroupBox^ groupBox = gcnew GroupBox();
             groupBox->Text = L"Вход в систему";
             groupBox->Size = Drawing::Size(380, 120);
-            groupBox->Location = Drawing::Point(20, 100);
+            groupBox->Location = Drawing::Point(27.5, 95);
             groupBox->Font = gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10);
 
             Label^ lblLogin = gcnew Label();
-            lblLogin->Text = L"Логин:";
+            lblLogin->Text = L"Логин";
             lblLogin->Location = Drawing::Point(20, 30);
             lblLogin->Size = Drawing::Size(60, 25);
 
@@ -70,26 +70,26 @@ namespace ToyShopWinForms {
             btnLogin->Text = L"ВОЙТИ";
             btnLogin->BackColor = Color::LightGreen;
             btnLogin->Size = Drawing::Size(100, 35);
-            btnLogin->Location = Drawing::Point(20, 230);
+            btnLogin->Location = Drawing::Point(10, 230);
             btnLogin->Click += gcnew EventHandler(this, &MainForm::OnLogin);
 
             Button^ btnRegister = gcnew Button();
             btnRegister->Text = L"РЕГИСТРАЦИЯ";
             btnRegister->Size = Drawing::Size(100, 35);
-            btnRegister->Location = Drawing::Point(130, 230);
+            btnRegister->Location = Drawing::Point(115, 230);
             btnRegister->Click += gcnew EventHandler(this, &MainForm::OnRegister);
 
             Button^ btnRegisterAdmin = gcnew Button();
             btnRegisterAdmin->Text = L"РЕГ. АДМИНА";
             btnRegisterAdmin->Size = Drawing::Size(100, 35);
-            btnRegisterAdmin->Location = Drawing::Point(240, 230);
+            btnRegisterAdmin->Location = Drawing::Point(220, 230);
             btnRegisterAdmin->Click += gcnew EventHandler(this, &MainForm::OnRegisterAdmin);
 
             Button^ btnExit = gcnew Button();
             btnExit->Text = L"ВЫХОД";
             btnExit->BackColor = Color::LightCoral;
             btnExit->Size = Drawing::Size(100, 35);
-            btnExit->Location = Drawing::Point(350, 230);
+            btnExit->Location = Drawing::Point(325, 230);
             btnExit->Click += gcnew EventHandler(this, &MainForm::OnExit);
 
             this->Controls->Add(lblTitle);

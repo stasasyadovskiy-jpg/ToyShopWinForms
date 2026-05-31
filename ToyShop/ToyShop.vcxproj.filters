@@ -18,24 +18,6 @@
     <ClCompile Include="main.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="RegisterForm.cpp">
-      <Filter>Forms</Filter>
-    </ClCompile>
-    <ClCompile Include="MainForm.cpp">
-      <Filter>Forms</Filter>
-    </ClCompile>
-    <ClCompile Include="AdminForm.cpp">
-      <Filter>Forms</Filter>
-    </ClCompile>
-    <ClCompile Include="CartDialog.cpp">
-      <Filter>Forms</Filter>
-    </ClCompile>
-    <ClCompile Include="AdminDialog.cpp">
-      <Filter>Forms</Filter>
-    </ClCompile>
-    <ClCompile Include="BuyerForm.cpp">
-      <Filter>Forms</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="User.h">
@@ -56,19 +38,16 @@
     <ClInclude Include="MainForm.h">
       <Filter>Forms</Filter>
     </ClInclude>
-    <ClInclude Include="Cart.h">
-      <Filter>Core</Filter>
-    </ClInclude>
     <ClInclude Include="AdminForm.h">
       <Filter>Forms</Filter>
     </ClInclude>
-    <ClInclude Include="CartDialog.h">
-      <Filter>Forms</Filter>
-    </ClInclude>
-    <ClInclude Include="AdminDialog.h">
-      <Filter>Forms</Filter>
-    </ClInclude>
     <ClInclude Include="BuyerForm.h">
+      <Filter>Forms</Filter>
+    </ClInclude>
+    <ClInclude Include="Cart.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="CartForm.h">
       <Filter>Forms</Filter>
     </ClInclude>
   </ItemGroup>

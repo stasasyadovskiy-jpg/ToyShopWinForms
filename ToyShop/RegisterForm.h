@@ -28,7 +28,6 @@ namespace ToyShopWinForms {
             this->MaximizeBox = false;
             this->BackColor = Color::White;
 
-            // Поля ввода
             txtLastName = gcnew TextBox();
             txtLastName->Location = Drawing::Point(130, 30);
             txtLastName->Size = Drawing::Size(200, 23);
@@ -51,33 +50,31 @@ namespace ToyShopWinForms {
             txtConfirmPass->Size = Drawing::Size(200, 23);
             txtConfirmPass->PasswordChar = '*';
 
-            // Подписи
             Label^ lblLastName = gcnew Label();
-            lblLastName->Text = L"Фамилия:";
+            lblLastName->Text = L"Фамилия (латиницей):";
             lblLastName->Location = Drawing::Point(20, 33);
-            lblLastName->Size = Drawing::Size(100, 23);
+            lblLastName->Size = Drawing::Size(110, 23);
 
             Label^ lblFirstName = gcnew Label();
-            lblFirstName->Text = L"Имя:";
+            lblFirstName->Text = L"Имя (латиницей):";
             lblFirstName->Location = Drawing::Point(20, 73);
-            lblFirstName->Size = Drawing::Size(100, 23);
+            lblFirstName->Size = Drawing::Size(110, 23);
 
-            Label^ lblLogin = gcnew Label();
-            lblLogin->Text = L"Логин:";
-            lblLogin->Location = Drawing::Point(20, 113);
-            lblLogin->Size = Drawing::Size(100, 23);
+            Label^ lblLoginReg = gcnew Label();
+            lblLoginReg->Text = L"Логин:";
+            lblLoginReg->Location = Drawing::Point(20, 113);
+            lblLoginReg->Size = Drawing::Size(100, 23);
 
-            Label^ lblPassword = gcnew Label();
-            lblPassword->Text = L"Пароль:";
-            lblPassword->Location = Drawing::Point(20, 153);
-            lblPassword->Size = Drawing::Size(100, 23);
+            Label^ lblPasswordReg = gcnew Label();
+            lblPasswordReg->Text = L"Пароль:";
+            lblPasswordReg->Location = Drawing::Point(20, 153);
+            lblPasswordReg->Size = Drawing::Size(100, 23);
 
             Label^ lblConfirm = gcnew Label();
             lblConfirm->Text = L"Подтвердите:";
             lblConfirm->Location = Drawing::Point(20, 193);
             lblConfirm->Size = Drawing::Size(100, 23);
 
-            // Кнопки
             Button^ btnOk = gcnew Button();
             btnOk->Text = L"ЗАРЕГИСТРИРОВАТЬ";
             btnOk->BackColor = Color::LightGreen;
@@ -91,7 +88,6 @@ namespace ToyShopWinForms {
             btnCancel->Location = Drawing::Point(190, 240);
             btnCancel->Click += gcnew EventHandler(this, &RegisterForm::OnCancel);
 
-            // Добавляем элементы
             this->Controls->Add(txtLastName);
             this->Controls->Add(txtFirstName);
             this->Controls->Add(txtLogin);
@@ -99,8 +95,8 @@ namespace ToyShopWinForms {
             this->Controls->Add(txtConfirmPass);
             this->Controls->Add(lblLastName);
             this->Controls->Add(lblFirstName);
-            this->Controls->Add(lblLogin);
-            this->Controls->Add(lblPassword);
+            this->Controls->Add(lblLoginReg);
+            this->Controls->Add(lblPasswordReg);
             this->Controls->Add(lblConfirm);
             this->Controls->Add(btnOk);
             this->Controls->Add(btnCancel);
@@ -125,15 +121,33 @@ namespace ToyShopWinForms {
                 return;
             }
 
+            // Проверка что фамилия и имя только латиница
+            String^ lastName = txtLastName->Text;
+            String^ firstName = txtFirstName->Text;
+
+            for each(wchar_t c in lastName) {
+                if (!((c >= L'A' && c <= L'Z') || (c >= L'a' && c <= L'z'))) {
+                    MessageBox::Show(L"Фамилия должна содержать только латинские буквы!", L"Ошибка");
+                    return;
+                }
+            }
+
+            for each(wchar_t c in firstName) {
+                if (!((c >= L'A' && c <= L'Z') || (c >= L'a' && c <= L'z'))) {
+                    MessageBox::Show(L"Имя должно содержать только латинские буквы!", L"Ошибка");
+                    return;
+                }
+            }
+
             using namespace msclr::interop;
 
-            std::string lastName = marshal_as<std::string>(txtLastName->Text);
-            std::string firstName = marshal_as<std::string>(txtFirstName->Text);
+            std::string lastNameStr = marshal_as<std::string>(txtLastName->Text);
+            std::string firstNameStr = marshal_as<std::string>(txtFirstName->Text);
             std::string login = marshal_as<std::string>(txtLogin->Text);
             std::string password = marshal_as<std::string>(txtPassword->Text);
             std::string role = isAdmin ? "admin" : "buyer";
 
-            if (userManager->registerUser(lastName, firstName, login, password, role)) {
+            if (userManager->registerUser(lastNameStr, firstNameStr, login, password, role)) {
                 MessageBox::Show(L"Регистрация успешно завершена!", L"Успех");
                 this->Close();
             }
